@@ -24,6 +24,9 @@ Expected demo: **6 records**, **2 duplicate records**, **3 records needing revie
 
 Optional arguments: `--key order_id,date` for a composite duplicate key; `--date-format %d/%m/%Y` for a known day-first export. Text dates default to ISO format. Supported header aliases include Order ID/Order Number, Order Date/Transaction Date and Total/Total Amount. The script reads the first sheet of each XLSX, and does not copy formulas or formatting. Process only workbooks you are allowed to use. It won't replace an existing output file.
 
-## Open-source starting point
+## Dependencies
 
-For legacy Excel input, this project extends [csvkit](https://github.com/wireservice/csvkit)'s `in2csv` conversion into a multi-file review workflow. Enable it with `python -m pip install -r requirements-legacy.txt`, then pass an XLS file alongside your CSV/XLSX exports. The program invokes the upstream executable without a shell. csvkit is a separate MIT-licensed dependency; this repository does not claim or vendor its code. This project adds cross-file reconciliation, source row tracking, review tabs, and tests. Excel I/O uses openpyxl.
+- [openpyxl](https://openpyxl.readthedocs.io/) reads and writes modern Excel workbooks (`.xlsx`).
+- [csvkit](https://github.com/wireservice/csvkit) is optional and used only to import legacy Excel workbooks (`.xls`). Install it with `python -m pip install -r requirements-legacy.txt`, then pass the XLS file alongside your other exports. The project calls csvkit's `in2csv` command as a separate dependency.
+
+The reconciliation logic is implemented in [`reconcile.py`](reconcile.py): it normalizes fields across files, tracks each record's source, and generates separate review tabs for duplicates and invalid values.
