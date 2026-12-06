@@ -1,0 +1,4 @@
+Order ID,Order Date,Total,Note
+A-100,2026-11-01,28.50,Standard order
+A-101,2026-11-02,19.00,Priority order
+A-102,not-a-date,15.00,Needs date review

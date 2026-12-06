@@ -1,0 +1,4 @@
+order_number,transaction_date,amount,note
+A-101,2026-11-02,19.00,Also listed in warehouse A
+B-221,2026-11-04,bad,Needs amount review
+,2026-11-05,42.15,Missing order identifier
